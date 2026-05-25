@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Box World</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      color: #00ff88;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88;
+    }
+
+    p {
+      opacity: 0.85;
+      margin-top: -10px;
+      font-size: 1.1rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: transparent;
+      border: 2px solid #00ff88;
+      color: #00ff88;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 8px;
+      transition: 0.3s;
+      box-shadow: 0 0 10px #00ff88;
+    }
+
+    button:hover {
+      background: #00ff88;
+      color: black;
+      box-shadow: 0 0 25px #00ff88;
+      transform: scale(1.05);
+    }
+
+    .box {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #00ff88;
+      box-shadow: 0 0 15px #00ff88;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Neon Box World</h1>
+
+  <p>Spawn boxes 🚀, watch chaos 👀, and clear everything 🧼💚</p>
+
+  <div class="buttons">
+    <button onclick="spawnBox()">➕ Spawn Box 🚀</button>
+    <button onclick="clearBoxes()">🧼 Clear All ✨</button>
+  </div>
+
+  <script>
+    const boxes = [];
+
+    function spawnBox() {
+      const box = document.createElement("div");
+      box.classList.add("box");
+
+      box.style.left = Math.random() * window.innerWidth + "px";
+      box.style.top = Math.random() * window.innerHeight + "px";
+
+      document.body.appendChild(box);
+      boxes.push(box);
+
+      let x = (Math.random() - 0.5) * 8;
+      let y = (Math.random() - 0.5) * 8;
+
+      function move() {
+        if (!document.body.contains(box)) return;
+
+        let rect = box.getBoundingClientRect();
+
+        if (rect.left <= 0 || rect.right >= window.innerWidth) x *= -1;
+        if (rect.top <= 0 || rect.bottom >= window.innerHeight) y *= -1;
+
+        box.style.left = rect.left + x + "px";
+        box.style.top = rect.top + y + "px";
+
+        requestAnimationFrame(move);
+      }
+
+      move();
+    }
+
+    function clearBoxes() {
+      boxes.forEach(box => box.remove());
+      boxes.length = 0;
+    }
+  </script>
+
+</body>
+</html>
